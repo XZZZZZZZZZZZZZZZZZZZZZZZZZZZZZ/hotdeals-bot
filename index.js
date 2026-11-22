@@ -92,11 +92,24 @@ let postCounter = 0;
 // ==========================================
 // ⚙️ פונקציות הבוט (מנוע הליבה) ⚙️
 // ==========================================
+// עונה בישראל לפי החודש - כדי שהטקסטים והמוצרים יתאימו (לא מאוורר בחורף, לא תנור בקיץ)
+function israelSeason() {
+  const m = Number(new Date().toLocaleString("en-US", { timeZone: "Asia/Jerusalem", month: "numeric" }));
+  if (m === 11 || m === 12 || m === 1 || m === 2 || m === 3) return "winter";
+  if (m >= 6 && m <= 9) return "summer";
+  return m <= 5 ? "spring" : "autumn";
+}
+const SEASON_HE = { winter: "חורף (קר וגשום)", summer: "קיץ (חם מאוד)", spring: "אביב", autumn: "סתיו" };
+const SUMMER_ONLY = ["fan", "mosquito", "sun shade", "cooling", "swimming", "pool"];
+const WINTER_ONLY = ["heater", "electric blanket", "heated", "hand warmer"];
+
 function getNextKeyword() {
   try {
     if (!fs.existsSync(KEYWORDS_FILE)) return "gadgets";
     const data = JSON.parse(fs.readFileSync(KEYWORDS_FILE, "utf-8"));
-    const keywords = [...new Set(data.keywords || [])];
+    const season = israelSeason();
+    const offSeason = season === "winter" ? SUMMER_ONLY : season === "summer" ? WINTER_ONLY : [];
+    const keywords = [...new Set(data.keywords || [])].filter(k => !offSeason.some(w => k.includes(w)));
     if (keywords.length === 0) return "gadgets";
     // לא חוזרים על מילת חיפוש עד שעברו רוב המילים האחרות (גיוון מקסימלי בין קטגוריות)
     const fresh = keywords.filter(k => !recentKeywords.includes(k));
@@ -319,6 +332,7 @@ ${facts.length ? `- אפשר לשלב את הנתונים האמיתיים הא�
 ${recentOpenings.length ? `- אל תפתח כמו הפוסטים הקודמים: ${recentOpenings.map(o => `"${o}"`).join(" | ")}` : ""}
 - עברית טבעית ופשוטה, כמו ישראלי שכותב לחבר בוואטסאפ. בלי תרגומים מוזרים ובלי מטאפורות מפוצצות (אסור: "מקדש", "שאבתי מהמרחבים", "קסם", "מהפכה", "חוויה קולנועית").
 - הטקסט חייב להיות מפוצץ באנרגיה ובסלנג ישראלי עם סימני קריאה. שלב בו באופן טבעי את הביטויים: "${pick(HYPE_WORDS)}" ו-"${pick(HYPE_WORDS)}", וסיים במשפט קצר ודוחף לקנייה.
+- עכשיו ${SEASON_HE[israelSeason()]} בישראל. אל תזכיר עונה אחרת (למשל אל תכתוב "הקיץ כבר כאן" בחורף). אם המוצר לא קשור לעונה - פשוט אל תזכיר עונה בכלל.
 - אסור לפתוח ב"וואו", "תראו מה מצאנו", "גילינו", "מצאנו", "חייבים לשתף", "אתם לא תאמינו" או "הידעתם" - ואסור להשתמש בביטויים האלה בכלל.
 - כתוב את סוג המוצר בעברית פשוטה (למשל "מנורת מסך"). אסור לכתוב את שם המוצר או שם החברה באנגלית.
 - אל תמציא מפרטים טכניים. מותר להזכיר רק נתון שמופיע בשם המוצר, ואם יש בו נתונים סותרים (למשל 4K וגם 1080P) - אל תזכיר אף אחד מהם.
