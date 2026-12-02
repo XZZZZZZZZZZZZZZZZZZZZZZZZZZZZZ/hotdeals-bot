@@ -101,7 +101,7 @@ function israelSeason() {
 }
 const SEASON_HE = { winter: "חורף (קר וגשום)", summer: "קיץ (חם מאוד)", spring: "אביב", autumn: "סתיו" };
 const SUMMER_ONLY = ["fan", "mosquito", "sun shade", "cooling", "swimming", "pool"];
-const WINTER_ONLY = ["heater", "electric blanket", "heated", "hand warmer"];
+const WINTER_ONLY = ["heater", "electric blanket", "heated", "hand warmer", "thermal", "rain cover"];
 
 function getNextKeyword() {
   try {
@@ -323,6 +323,8 @@ async function generateMarketingText(product, price) {
   - אינו צנוע, או שהוא סמל דתי נוצרי (צלב) / של דת אחרת,
   - קשור לדמויות מצוירות, אנימה, קיי-פופ, סלבריטאים, או חגים לא יהודיים,
   - הוא שטות זולה / מחזיק מפתחות / קישוט חסר תועלת שמבוגר לא באמת צריך,
+  - הוא מוצר נישה לחובבים ולא משהו שמשפחה ישראלית רגילה קונה (גיימינג, מקלדות מכניות, ציוד מחשבים/צילום/אלקטרוניקה מקצועי, חלקי חילוף),
+  - הוא טאבלט, טלפון, או מכשיר שעיקרו גלישה באינטרנט / משחקי מסך,
   - השימוש העיקרי שלו הוא צפייה בסרטים / טלוויזיה / סדרות (מקרן, סטרימר, TV box).
 אם המוצר תקין (שם המוצר נתון באנגלית - כתוב עליו בעברית):
 - ${pick(POST_STYLES)}.
